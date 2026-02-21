@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDo App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ToDo</h1>
+      <p class="subtitle" id="stats">0 件のタスク</p>
+    </header>
+
+    <form id="todo-form">
+      <div class="input-group">
+        <input
+          type="text"
+          id="todo-input"
+          placeholder="新しいタスクを入力..."
+          autocomplete="off"
+          maxlength="200"
+        >
+        <select id="priority-select">
+          <option value="low">低</option>
+          <option value="medium" selected>中</option>
+          <option value="high">高</option>
+        </select>
+        <input type="date" id="due-date-input">
+        <button type="submit">追加</button>
+      </div>
+    </form>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">すべて</button>
+      <button class="filter-btn" data-filter="active">未完了</button>
+      <button class="filter-btn" data-filter="completed">完了済み</button>
+      <button class="clear-btn" id="clear-completed">完了済みを削除</button>
+    </div>
+
+    <ul id="todo-list"></ul>
+
+    <div id="empty-state" class="empty-state hidden">
+      <span>タスクがありません</span>
+    </div>
+  </div>
+
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>タスクを編集</h2>
+      <input type="text" id="edit-input" maxlength="200">
+      <div class="modal-row">
+        <select id="edit-priority">
+          <option value="low">低</option>
+          <option value="medium">中</option>
+          <option value="high">高</option>
+        </select>
+        <input type="date" id="edit-due-date">
+      </div>
+      <div class="modal-actions">
+        <button id="edit-cancel">キャンセル</button>
+        <button id="edit-save" class="primary">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
